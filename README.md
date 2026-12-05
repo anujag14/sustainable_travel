@@ -1,26 +1,50 @@
-This repository includes my entry for the DigData Career Challenge, a data-driven project 
-that evaluates communication, analytical thinking, and data interpretation abilities. 
-The task was to examine UK travel patterns and provide guidance for future transportation policy 
-by evaluating a fictitious dataset that the Department for Transport supplied. 
+# 🌍 Sustainable Travel Insights
 
-Extracting data, seeing important patterns and insights, and suggesting tactics to deal 
-with new travel habits were among the tasks. In order to solve actual transportation problems, 
-this study shows how data storytelling, critical thinking, and evidence-based decision-making 
-can be applied practically.
+UK travel behaviour and carbon footprint analysis using R and Python — developed as part of the DigData Challenge. Applies regression modelling to evaluate transport emissions patterns and support evidence-based sustainability policy.
 
-In order to respond to the question, "How do different travel choices affect carbon footprint, 
-and what are the best travel options for environmentally friendly outcomes?" the task entailed 
-analyzing multiple datasets pertaining to UK travel habits, emissions, and congestion.
+## 🔍 Key Results
+- Built regression models in R and Python to evaluate transport emissions drivers across UK corridors
+- Analysed UK travel behaviour patterns and their relationship to carbon footprint
+- Produced data-driven policy insights for sustainable transport and emissions reduction
 
-I cleaned, combined, analyzed, visualized, and did regression modeling on three datasets (congestion, 
-emissions, and festival_journeys) using R and Python.  
+## 📌 Project Overview
+Transport is one of the largest contributors to UK carbon emissions. This project analyses UK travel behaviour data to identify the key drivers of transport-related carbon footprints — and what interventions could meaningfully reduce them.
 
-The results offer practical suggestions for sustainable travel habits together with information 
-on the most time- and environmentally-efficient forms of transportation.
+Developed as part of the **DigData Challenge** — a national data science competition.
 
-Skills used:
-* Python
-* R
+**Core question:** What travel behaviour patterns drive the highest carbon footprints, and what does the data suggest about sustainable transport policy?
 
-The following libraries were installed in R for smooth functioning of the project:
-"readxl", "dplyr", "ggplot2", "stringr", "GGally", "ggfortify"
+## 🛠️ Tech Stack
+| Layer | Tools |
+|-------|-------|
+| Statistical Modelling | R, Linear Regression |
+| Data Processing | Python, Pandas |
+| Visualisation | R (ggplot2), Python (Matplotlib) |
+| Environment | RStudio, Jupyter Notebook |
+
+## 📊 Methodology
+1. Data cleaning and preparation across UK travel survey datasets
+2. Exploratory data analysis of travel modes, distances and frequencies
+3. Regression modelling to identify emissions drivers
+4. Policy insight generation from model outputs
+
+## 💡 Key Takeaways
+- Car travel remains the dominant contributor to personal transport emissions
+- Modal shift to rail and active travel offers the largest reduction opportunity
+- Regional variation in travel patterns requires locally tailored policy responses
+
+## ⚙️ How to Run
+```bash
+git clone https://github.com/anujag14/sustainable_travel.git
+cd sustainable_travel
+# R scripts: open in RStudio
+# Python notebooks: open in Jupyter
+```
+
+## 👩‍💻 Author
+**Anuja Gaikwad** — MSc Data Science (Distinction), Coventry University
+📧 anujag1430@gmail.com · [LinkedIn](https://linkedin.com/in/anujagaikwad) · [GitHub](https://github.com/anujag14)
+
+## 📄 License
+MIT License — free to use and adapt with attribution.
+
