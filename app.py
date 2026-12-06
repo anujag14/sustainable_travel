@@ -24,7 +24,7 @@ st.set_page_config(page_title="Sustainable Festival Travel · Carbon Footprint A
 
 # ─────────────────────────────── Theme ───────────────────────────────
 NAVY, FOREST, GREEN, LEAF, MINT = "#0B1F3A", "#00703C", "#00703C", "#3FB27F", "#A8E6C1"
-MOTORWAY, SIGN_YELLOW = "#1D5FAF", "#FFD200"  # UK road-sign inspired palette
+MOTORWAY, SIGN_YELLOW = "#00703C", "#FFD200"  # route green and sign yellow
 AMBER, RED, BLUE, GREY, PLUM = "#E9A23B", "#D64545", "#2F6FB0", "#7A8A99", "#7B4F9E"
 MODE_COLOURS = {"Petrol Car (Solo)": RED, "Petrol Car (Shared)": "#F08A5D", "Electric Car (Solo)": PLUM,
                 "Electric Car (Shared)": "#B48ED6", "Bus": AMBER, "Train": GREEN, "Walk": LEAF,
@@ -36,10 +36,10 @@ st.markdown(f"""
 html, body, [class*="css"] {{ font-family: 'Inter', sans-serif; }}
 .block-container {{ padding-top: 1.4rem; }}
 .hero {{
-  background: linear-gradient(-45deg, {NAVY}, {MOTORWAY}, #154C8C, {FOREST});
+  background: linear-gradient(-45deg, #0B2A1F, #00502B, {FOREST}, #0E5E3A);
   background-size: 400% 400%; animation: grad 14s ease infinite;
   border-radius: 18px; padding: 2.2rem 2.4rem 1.8rem; color: #fff; margin-bottom: 1.2rem;
-  box-shadow: 0 10px 30px rgba(29,95,175,.25); position: relative; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,112,60,.25); position: relative; overflow: hidden;
   border-bottom: 6px solid {SIGN_YELLOW};
 }}
 .hero:after {{ content:""; position:absolute; right:-80px; top:-80px; width:280px; height:280px; border-radius:50%;
@@ -56,10 +56,10 @@ html, body, [class*="css"] {{ font-family: 'Inter', sans-serif; }}
 .kpi .v {{ font-size:1.65rem; font-weight:800; color:{NAVY}; line-height:1.1; }}
 .kpi .l {{ font-size:.78rem; color:#4B5D57; text-transform:uppercase; letter-spacing:.04em; }}
 .kpi .s {{ font-size:.78rem; color:#7A8A99; margin-top:.2rem; }}
-.kpi.green {{ border-top-color:{GREEN}; }} .kpi.red {{ border-top-color:{RED}; }} .kpi.amber {{ border-top-color:{AMBER}; }} .kpi.blue {{ border-top-color:{BLUE}; }}
+.kpi.green {{ border-top-color:{GREEN}; }} .kpi.red {{ border-top-color:{RED}; }} .kpi.amber {{ border-top-color:{AMBER}; }} .kpi.blue {{ border-top-color:{LEAF}; }}
 .section {{ font-size:1.25rem; font-weight:800; color:{NAVY}; margin:1.2rem 0 .3rem;
   border-left:5px solid {SIGN_YELLOW}; padding-left:.6rem; }}
-.note {{ background:#EEF3FA; border-left:4px solid {MOTORWAY}; padding:.7rem 1rem; border-radius:8px;
+.note {{ background:#EEF7F1; border-left:4px solid {MOTORWAY}; padding:.7rem 1rem; border-radius:8px;
   font-size:.9rem; color:#1D2B27; }}
 .warn {{ background:#FFF6E8; border-left:4px solid {AMBER}; padding:.7rem 1rem; border-radius:8px;
   font-size:.9rem; color:#1D2B27; }}
@@ -70,7 +70,7 @@ html, body, [class*="css"] {{ font-family: 'Inter', sans-serif; }}
 .logos span {{ display:inline-block; color:#fff; font-weight:700; font-size:.74rem; letter-spacing:.05em;
   text-transform:uppercase; padding:.32rem .7rem; border-radius:6px; margin:3px 6px 3px 0;
   box-shadow:0 2px 6px rgba(0,0,0,.12); }}
-[data-testid="stSidebar"] {{ background: linear-gradient(180deg, {NAVY} 0%, #123A6B 100%); }}
+[data-testid="stSidebar"] {{ background: linear-gradient(180deg, #0B2A1F 0%, #00502B 100%); }}
 [data-testid="stSidebar"] * {{ color: #E8F3EE !important; }}
 .stTabs [data-baseweb="tab"] {{ font-weight:600; }}
 </style>
