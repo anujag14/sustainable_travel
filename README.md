@@ -3,7 +3,8 @@
 > How do different travel choices change the carbon footprint of getting to a festival? This project combines
 > journey records, emission factors and congestion factors to compare every mode of transport on CO2 and real
 > travel time, and to test how much could be saved if people switched.
-> Developed for the **DigData Career Challenge** and extended into an interactive Streamlit app.
+> Built on datasets provided by **National Highways** for the **DigData Career Challenge**, and extended into an
+> interactive Streamlit app.
 
 ### 🔴 [Open the live interactive app](ADD-YOUR-STREAMLIT-LINK-HERE)
 
@@ -96,7 +97,7 @@ sustainable_travel/
 ├── travel_core.py                      # data cleaning, emissions and congestion calculations
 ├── requirements.txt
 ├── .streamlit/config.toml              # app theme
-├── Festival_journeys dataset.xlsx      # 1,500 journey records
+├── Festival_journeys dataset.xlsx      # 1,500 journey records (National Highways)
 ├── Emissions dataset.xlsx              # g CO2 per passenger-mile by mode
 ├── Congestion Factor dataset.xlsx      # peak, weather, car-sharing and weekend factors
 ├── Sustainable_travel_insights.pdf     # original challenge report (R and Python code)
@@ -118,10 +119,18 @@ streamlit run app.py
 
 ## ⚠️ Limitations
 
-- The datasets were provided for the DigData Career Challenge and appear to be simulated, so the results
-  illustrate the method rather than describe real UK travel.
+- The datasets were provided by National Highways for the DigData Career Challenge. They are challenge datasets
+  designed for the exercise, so the results illustrate the method rather than describe measured UK travel.
 - Emissions are one-way, per traveller, and cover CO2 only.
 - A blank car-sharing value for a car is treated as solo travel.
+
+---
+
+## 📊 Data Source
+
+Festival journeys, emission factors and congestion factors provided by **National Highways** for the
+**DigData Career Challenge**. This is an independent analysis and is not affiliated with or endorsed by
+National Highways.
 
 ---
 
@@ -133,5 +142,7 @@ streamlit run app.py
 ## 📄 License
 
 MIT License. Free to use and adapt with attribution.
+
+
 
 
