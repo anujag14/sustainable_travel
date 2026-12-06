@@ -1,7 +1,8 @@
 """
 🌍 Sustainable Festival Travel: Carbon Footprint & Journey Choices
 Author: Anuja Gaikwad · MSc Data Science (Distinction), Coventry University
-Data: DigData Career Challenge (festival journeys, emission factors, congestion factors).
+Data: provided by National Highways for the DigData Career Challenge (festival journeys, emission factors,
+congestion factors). Independent analysis, not affiliated with or endorsed by National Highways.
 """
 
 import warnings
@@ -22,7 +23,8 @@ st.set_page_config(page_title="Sustainable Festival Travel · Carbon Footprint A
                    page_icon="🌍", layout="wide", initial_sidebar_state="expanded")
 
 # ─────────────────────────────── Theme ───────────────────────────────
-NAVY, FOREST, GREEN, LEAF, MINT = "#0B2A3A", "#0E4D3C", "#1B7F5B", "#3FB27F", "#A8E6C1"
+NAVY, FOREST, GREEN, LEAF, MINT = "#0B1F3A", "#00703C", "#00703C", "#3FB27F", "#A8E6C1"
+MOTORWAY, SIGN_YELLOW = "#1D5FAF", "#FFD200"  # UK road-sign inspired palette
 AMBER, RED, BLUE, GREY, PLUM = "#E9A23B", "#D64545", "#2F6FB0", "#7A8A99", "#7B4F9E"
 MODE_COLOURS = {"Petrol Car (Solo)": RED, "Petrol Car (Shared)": "#F08A5D", "Electric Car (Solo)": PLUM,
                 "Electric Car (Shared)": "#B48ED6", "Bus": AMBER, "Train": GREEN, "Walk": LEAF,
@@ -34,13 +36,14 @@ st.markdown(f"""
 html, body, [class*="css"] {{ font-family: 'Inter', sans-serif; }}
 .block-container {{ padding-top: 1.4rem; }}
 .hero {{
-  background: linear-gradient(-45deg, {NAVY}, {FOREST}, {GREEN}, #0F3B4A);
+  background: linear-gradient(-45deg, {NAVY}, {MOTORWAY}, #154C8C, {FOREST});
   background-size: 400% 400%; animation: grad 14s ease infinite;
   border-radius: 18px; padding: 2.2rem 2.4rem 1.8rem; color: #fff; margin-bottom: 1.2rem;
-  box-shadow: 0 10px 30px rgba(14,77,60,.25); position: relative; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(29,95,175,.25); position: relative; overflow: hidden;
+  border-bottom: 6px solid {SIGN_YELLOW};
 }}
 .hero:after {{ content:""; position:absolute; right:-80px; top:-80px; width:280px; height:280px; border-radius:50%;
-  background: radial-gradient(circle, rgba(168,230,193,.45), transparent 70%); animation: pulse 6s ease-in-out infinite; }}
+  background: radial-gradient(circle, rgba(255,210,0,.35), transparent 70%); animation: pulse 6s ease-in-out infinite; }}
 @keyframes grad {{ 0%{{background-position:0% 50%}} 50%{{background-position:100% 50%}} 100%{{background-position:0% 50%}} }}
 @keyframes pulse {{ 0%,100%{{transform:scale(1);opacity:.8}} 50%{{transform:scale(1.15);opacity:1}} }}
 @keyframes fadeUp {{ from{{opacity:0;transform:translateY(12px)}} to{{opacity:1;transform:none}} }}
@@ -48,26 +51,26 @@ html, body, [class*="css"] {{ font-family: 'Inter', sans-serif; }}
 .hero p {{ font-size: 1.02rem; opacity: .92; margin: 0; max-width: 950px; animation: fadeUp 1.1s ease both; }}
 .hero .tag {{ display:inline-block; background: rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25);
   padding: .18rem .7rem; border-radius: 999px; font-size: .78rem; margin: .9rem .35rem 0 0; }}
-.kpi {{ background:#fff; border-radius:14px; padding:1rem 1.1rem; border:1px solid #E3EAE6;
-  border-top: 4px solid {GREEN}; box-shadow: 0 2px 10px rgba(14,77,60,.06); height: 100%; }}
+.kpi {{ background:#fff; border-radius:14px; padding:1rem 1.1rem; border:1px solid #E1E7EF;
+  border-top: 4px solid {MOTORWAY}; box-shadow: 0 2px 10px rgba(14,77,60,.06); height: 100%; }}
 .kpi .v {{ font-size:1.65rem; font-weight:800; color:{NAVY}; line-height:1.1; }}
 .kpi .l {{ font-size:.78rem; color:#4B5D57; text-transform:uppercase; letter-spacing:.04em; }}
 .kpi .s {{ font-size:.78rem; color:#7A8A99; margin-top:.2rem; }}
-.kpi.red {{ border-top-color:{RED}; }} .kpi.amber {{ border-top-color:{AMBER}; }} .kpi.blue {{ border-top-color:{BLUE}; }}
+.kpi.green {{ border-top-color:{GREEN}; }} .kpi.red {{ border-top-color:{RED}; }} .kpi.amber {{ border-top-color:{AMBER}; }} .kpi.blue {{ border-top-color:{BLUE}; }}
 .section {{ font-size:1.25rem; font-weight:800; color:{NAVY}; margin:1.2rem 0 .3rem;
-  border-left:5px solid {GREEN}; padding-left:.6rem; }}
-.note {{ background:#EEF7F2; border-left:4px solid {GREEN}; padding:.7rem 1rem; border-radius:8px;
+  border-left:5px solid {SIGN_YELLOW}; padding-left:.6rem; }}
+.note {{ background:#EEF3FA; border-left:4px solid {MOTORWAY}; padding:.7rem 1rem; border-radius:8px;
   font-size:.9rem; color:#1D2B27; }}
 .warn {{ background:#FFF6E8; border-left:4px solid {AMBER}; padding:.7rem 1rem; border-radius:8px;
   font-size:.9rem; color:#1D2B27; }}
-.rq {{ background:#FFFFFF; border:1px solid #DDE7E2; border-left:6px solid {GREEN}; border-radius:14px;
+.rq {{ background:#FFFFFF; border:1px solid #E1E7EF; border-left:6px solid {MOTORWAY}; border-radius:14px;
   padding:1.1rem 1.3rem; box-shadow:0 2px 12px rgba(14,77,60,.06); color:#1D2B27; }}
 .rq-main {{ font-size:1.08rem; font-weight:600; line-height:1.55; color:{NAVY}; }}
 .logos {{ margin:.9rem 0 .2rem; }}
 .logos span {{ display:inline-block; color:#fff; font-weight:700; font-size:.74rem; letter-spacing:.05em;
   text-transform:uppercase; padding:.32rem .7rem; border-radius:6px; margin:3px 6px 3px 0;
   box-shadow:0 2px 6px rgba(0,0,0,.12); }}
-[data-testid="stSidebar"] {{ background: linear-gradient(180deg, {NAVY} 0%, {FOREST} 100%); }}
+[data-testid="stSidebar"] {{ background: linear-gradient(180deg, {NAVY} 0%, #123A6B 100%); }}
 [data-testid="stSidebar"] * {{ color: #E8F3EE !important; }}
 .stTabs [data-baseweb="tab"] {{ font-weight:600; }}
 </style>
@@ -110,7 +113,7 @@ with st.sidebar:
     st.markdown("**Anuja Gaikwad**  \nMSc Data Science, Distinction  \nCoventry University")
     st.markdown("---")
     st.markdown("**Dataset**")
-    st.caption("DigData Career Challenge: festival journeys, emission factors and congestion factors")
+    st.caption("Provided by National Highways for the DigData Career Challenge: festival journeys, emission factors and congestion factors")
     st.markdown(f"- {len(RAW):,} journeys recorded\n- {len(df):,} after cleaning\n- 6 UK origin cities\n"
                 f"- 5 modes of transport")
     st.markdown("---")
@@ -124,7 +127,7 @@ st.markdown("""
   <p>How do different travel choices change the carbon footprint of getting to a festival? This app combines
   journey records, emission factors and congestion factors to compare every mode on CO2 and real travel time,
   and lets you test what happens when people switch.</p>
-  <span class="tag">Data cleaning & validation</span><span class="tag">Emissions modelling</span>
+  <span class="tag">Data: National Highways</span><span class="tag">Data cleaning & validation</span><span class="tag">Emissions modelling</span>
   <span class="tag">Congestion-adjusted travel time</span><span class="tag">Journey planner</span>
   <span class="tag">Modal-shift scenarios</span><span class="tag">Statistical testing</span>
 </div>
@@ -443,12 +446,15 @@ with tabs[7]:
 - **Congestion-adjusted time** = base time × peak multiplier × (1 + weather delay + car-sharing effect + weekend
   effect), with all factors taken from the Congestion Factor dataset.
 - **CO2 per journey** is for one traveller, one way.
-- The datasets were provided for the DigData Career Challenge and appear to be simulated, so the patterns
-  illustrate the method rather than describe real UK travel.
+- **Data source:** the three datasets were provided by **National Highways** for the DigData Career Challenge.
+  They are challenge datasets designed for the exercise, so the patterns illustrate the method rather than
+  describe measured UK travel. This is an independent analysis and is not affiliated with or endorsed by
+  National Highways.
 """)
     st.download_button("⬇️ Download the cleaned journey data (CSV)", df.to_csv(index=False).encode(),
                        "festival_journeys_clean.csv", "text/csv")
 
 st.markdown("---")
 st.caption("Built with Streamlit · Anuja Gaikwad · MSc Data Science, Coventry University · "
-           "Data: DigData Career Challenge")
+           "Data provided by National Highways for the DigData Career Challenge · Independent analysis, "
+           "not affiliated with National Highways")
